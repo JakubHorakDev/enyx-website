@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enyx — Smart Fitness Tracking</title>
+  <meta name="description" content="Track workouts, monitor progress, and crush your fitness goals with Enyx. Available on iOS and Android." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #16161f;
+      --card: #1a1a24;
+      --border: rgba(255,255,255,0.08);
+      --accent: #6c63ff;
+      --accent2: #a78bfa;
+      --text: #f0f0f5;
+      --muted: #888899;
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .nav-logo svg { width: 28px; height: 28px; }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 10px;
+      transition: opacity 0.2s;
+    }
+
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(108,99,255,0.12);
+      border: 1px solid rgba(108,99,255,0.3);
+      color: var(--accent2);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 80px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #6c63ff, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 64px;
+    }
+
+    .btn-store {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform 0.2s, opacity 0.2s;
+      border: 1px solid var(--border);
+    }
+
+    .btn-store:hover { transform: translateY(-2px); opacity: 0.9; }
+
+    .btn-store.ios {
+      background: var(--text);
+      color: #0a0a0f;
+    }
+
+    .btn-store.android {
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .btn-store svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    .btn-store-label { display: flex; flex-direction: column; text-align: left; }
+    .btn-store-label small { font-size: 11px; font-weight: 500; opacity: 0.6; line-height: 1; margin-bottom: 2px; }
+    .btn-store-label span { font-size: 15px; font-weight: 700; line-height: 1; }
+
+    /* PHONE MOCKUP */
+    .hero-phones {
+      display: flex;
+      justify-content: center;
+      gap: -20px;
+      position: relative;
+    }
+
+    .phone-frame {
+      width: 220px;
+      height: 440px;
+      background: var(--card);
+      border-radius: 38px;
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    }
+
+    .phone-frame::before {
+      content: '';
+      position: absolute;
+      top: 14px; left: 50%;
+      transform: translateX(-50%);
+      width: 70px; height: 6px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 3px;
+      z-index: 2;
+    }
+
+    .phone-screen {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, #111118 0%, #1a1a2e 100%);
+      display: flex;
+      flex-direction: column;
+      padding: 32px 16px 16px;
+      gap: 8px;
+    }
+
+    .ps-label { font-size: 9px; color: var(--muted); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .ps-title { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+
+    .ps-stat {
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ps-stat-label { font-size: 10px; color: var(--muted); }
+    .ps-stat-val { font-size: 14px; font-weight: 700; color: var(--accent2); }
+
+    .ps-bar-row { display: flex; flex-direction: column; gap: 6px; }
+    .ps-bar-item { display: flex; flex-direction: column; gap: 3px; }
+    .ps-bar-top { display: flex; justify-content: space-between; font-size: 9px; color: var(--muted); }
+    .ps-bar { height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+    .ps-bar-fill { height: 100%; border-radius: 3px; }
+
+    .ps-ex-list { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .ps-ex {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 8px; padding: 8px;
+    }
+    .ps-ex-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .ps-ex-name { font-size: 10px; font-weight: 600; }
+    .ps-ex-meta { font-size: 9px; color: var(--muted); }
+
+    /* FEATURES */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 100px 24px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(108,99,255,0.3);
+      transform: translateY(-3px);
+    }
+
+    .feature-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+
+    .feature-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* STATS */
+    .stats-strip {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat-num { font-size: 42px; font-weight: 800; color: var(--accent2); letter-spacing: -1px; }
+    .stat-label { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      counter-reset: steps;
+    }
+
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: relative;
+      counter-increment: steps;
+    }
+
+    .step::before {
+      content: counter(steps);
+      position: absolute;
+      top: 24px; right: 24px;
+      font-size: 48px;
+      font-weight: 900;
+      color: rgba(108,99,255,0.1);
+      line-height: 1;
+    }
+
+    .step h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .step p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* CTA BOTTOM */
+    .cta-section {
+      text-align: center;
+      padding: 100px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid rgba(108,99,255,0.25);
+      border-radius: 24px;
+      padding: 56px 40px;
+    }
+
+    .cta-box h2 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -1px; margin-bottom: 16px; }
+    .cta-box p { font-size: 16px; color: var(--muted); margin-bottom: 36px; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer-links a { font-size: 13px; color: var(--muted); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-copy { font-size: 13px; color: var(--muted); }
+
+    @media (max-width: 640px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 20px 60px; }
+      .phone-frame { width: 180px; height: 360px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg width="32" height="23" viewBox="110 220 780 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M383.522,234.907L866.13,234.907L734.07,364.282L323.934,364.282L383.522,234.907Z" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+      <path d="M627.556,763.408L298.073,763.408L432.409,613.268L694.896,613.268L627.556,763.408Z" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+      <path d="M406.672,589.499L247.531,763.408L135.39,763.408L300.558,412.049L449.426,412.049L406.672,589.499Z" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+      <path d="M406.62,589.684L481.525,589.684L434.496,428.09L406.62,589.684Z" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+      <path d="M481.525,589.684L384.068,508.887L449.426,412.049C523.393,432.181 534.243,428.09 534.243,428.09C525.096,413.812 514.469,399.001 514.469,399.001L584.305,399.001C635.318,404.982 668.492,428.09 668.492,428.09C684.816,458.084 692.978,463.11 692.978,463.11C711.273,476.761 728.962,492.363 728.962,492.363C732.227,496.866 728.962,500 728.962,500C716.466,525.762 690.484,535.044 690.484,535.044C679.001,547.765 658.773,552.764 658.773,552.764C675.66,533.625 643.715,524.478 643.715,524.478C579.544,517.864 523.883,567.487 523.883,567.487C529.372,549.334 534.555,533.526 534.555,533.526C507.62,558.263 481.525,589.684 481.525,589.684ZM664.13,462.711C643.373,443.362 617.691,436.677 617.691,436.677L643.725,462.711L664.13,462.711Z" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+      <g transform="matrix(0.072502,-0.129428,0.503982,0.282319,452.855018,369.670406)">
+        <rect x="148.84" y="297.692" width="61.064" height="122.799" fill="#ffffff" stroke="#ffffff" stroke-width="2.37"/>
+      </g>
+    </svg>
+    ENYX
+  </div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="https://jakubhorakdev.github.io/enyx-legal/privacy.html">Privacy</a></li>
+    <li><a href="https://jakubhorakdev.github.io/enyx-legal/terms.html">Terms</a></li>
+  </ul>
+  <a href="#download" class="nav-cta">Download free</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ Smart fitness tracking</div>
+  <h1>Train smarter.<br /><span>Track everything.</span></h1>
+  <p class="hero-sub">Enyx helps you log workouts, monitor progress, and reach your fitness goals — all in one beautifully designed app.</p>
+
+  <div class="hero-btns" id="download">
+    <a href="https://apps.apple.com/app/enyx" class="btn-store ios">
+      <svg viewBox="0 0 22 22" fill="currentColor"><path d="M14.94 5.19A4.38 4.38 0 0 0 16 2a4.44 4.44 0 0 0-3 1.52 4.17 4.17 0 0 0-1 3.09 3.69 3.69 0 0 0 2.94-1.42zm2.52 7.44a4.51 4.51 0 0 1 2.16-3.81 4.66 4.66 0 0 0-3.66-2c-1.56-.16-3 .91-3.83.91s-2-.89-3.3-.87a4.92 4.92 0 0 0-4.14 2.53C2.93 12.45 4.24 17 6 19.47c.8 1.21 1.8 2.58 3.12 2.53s1.75-.82 3.28-.82 2 .82 3.3.79 2.22-1.24 3.06-2.45a11 11 0 0 0 1.38-2.85 4.41 4.41 0 0 1-2.68-4.04z"/></svg>
+      <div class="btn-store-label">
+        <small>Download on the</small>
+        <span>App Store</span>
+      </div>
+    </a>
+    <a href="https://play.google.com/store/apps/details?id=com.enyx" class="btn-store android">
+      <svg viewBox="0 0 22 22" fill="none"><path d="M3.18 1.42 12.6 11 3.18 20.58A1.5 1.5 0 0 1 2 19.17V2.83a1.5 1.5 0 0 1 1.18-1.41z" fill="#4CAF50"/><path d="M16.5 7.5 4.5 1.5l8.1 9 3.9-3z" fill="#F44336"/><path d="M16.5 14.5 4.5 20.5l8.1-9 3.9 3z" fill="#F44336"/><path d="M19.5 9.5a1.5 1.5 0 0 1 0 3l-3-.5V10l3-.5z" fill="#FFC107"/></svg>
+      <div class="btn-store-label">
+        <small>Get it on</small>
+        <span>Google Play</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- Phone mockup -->
+  <div class="hero-phones">
+    <div class="phone-frame" style="background:#0a0a0f;padding:0;overflow:hidden">
+      <img src="app-screen.jpg.PNG" alt="Enyx app home screen" style="width:100%;height:100%;object-fit:cover;object-position:bottom;display:block;" />
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div><div class="stat-num">50+</div><div class="stat-label">Built-in exercises</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-label">Free to start</div></div>
+    <div><div class="stat-num">iOS & Android</div><div class="stat-label">Cross-platform</div></div>
+    <div><div class="stat-num">Real-time</div><div class="stat-label">Cloud sync</div></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-label">Features</div>
+  <div class="section-title">Everything you need<br />to train smarter</div>
+  <p class="section-sub">From quick workout logs to detailed progress analytics — Enyx has you covered.</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(108,99,255,0.15)">💪</div>
+      <h3>Exercise library</h3>
+      <p>Hundreds of exercises across all muscle groups. Create custom exercises and organize them into your own muscle groups.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(167,139,250,0.15)">📊</div>
+      <h3>Progress tracking</h3>
+      <p>Track personal records, visualize your progress over time, and see exactly how far you've come with detailed charts.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(96,165,250,0.15)">📋</div>
+      <h3>Workout plans</h3>
+      <p>Build custom workout plans, organize exercises into sessions, and follow structured programs to hit your goals faster.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(74,222,128,0.15)">☁️</div>
+      <h3>Cloud sync</h3>
+      <p>Your data is always safe and in sync across all your devices. Sign in and pick up exactly where you left off.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(251,191,36,0.15)">⏱️</div>
+      <h3>Rest timer</h3>
+      <p>Built-in rest timer with notifications so you never lose track of your rest periods between sets.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(248,113,113,0.15)">🏋️</div>
+      <h3>Weight tracking</h3>
+      <p>Log your body weight over time and correlate it with your training performance. Supports kg and lbs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how" style="padding-top:0">
+  <div class="section-label">How it works</div>
+  <div class="section-title">Up and running<br />in minutes</div>
+  <p class="section-sub">No complicated setup. Just download, create an account, and start logging.</p>
+
+  <div class="steps">
+    <div class="step">
+      <h3>Create an account</h3>
+      <p>Sign up with email, Google, or Apple in seconds. Your data is securely stored in the cloud from day one.</p>
+    </div>
+    <div class="step">
+      <h3>Set up your exercises</h3>
+      <p>Choose from our library or create your own. Organize exercises into muscle groups that make sense for you.</p>
+    </div>
+    <div class="step">
+      <h3>Build your plan</h3>
+      <p>Create workout plans, pick your exercises, and set your schedule. Sequential or custom — you decide.</p>
+    </div>
+    <div class="step">
+      <h3>Train and track</h3>
+      <p>Log sets, reps, and weight as you go. Watch your personal records grow with every session.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="cta-section">
+  <div class="cta-box">
+    <h2>Start training smarter today</h2>
+    <p>Free to download. Available on iOS and Android.</p>
+    <div class="hero-btns" style="margin-bottom:0">
+      <a href="https://apps.apple.com/app/enyx" class="btn-store ios">
+        <svg viewBox="0 0 22 22" fill="currentColor"><path d="M14.94 5.19A4.38 4.38 0 0 0 16 2a4.44 4.44 0 0 0-3 1.52 4.17 4.17 0 0 0-1 3.09 3.69 3.69 0 0 0 2.94-1.42zm2.52 7.44a4.51 4.51 0 0 1 2.16-3.81 4.66 4.66 0 0 0-3.66-2c-1.56-.16-3 .91-3.83.91s-2-.89-3.3-.87a4.92 4.92 0 0 0-4.14 2.53C2.93 12.45 4.24 17 6 19.47c.8 1.21 1.8 2.58 3.12 2.53s1.75-.82 3.28-.82 2 .82 3.3.79 2.22-1.24 3.06-2.45a11 11 0 0 0 1.38-2.85 4.41 4.41 0 0 1-2.68-4.04z"/></svg>
+        <div class="btn-store-label">
+          <small>Download on the</small>
+          <span>App Store</span>
+        </div>
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.enyx" class="btn-store android">
+        <svg viewBox="0 0 22 22" fill="none"><path d="M3.18 1.42 12.6 11 3.18 20.58A1.5 1.5 0 0 1 2 19.17V2.83a1.5 1.5 0 0 1 1.18-1.41z" fill="#4CAF50"/><path d="M16.5 7.5 4.5 1.5l8.1 9 3.9-3z" fill="#F44336"/><path d="M16.5 14.5 4.5 20.5l8.1-9 3.9 3z" fill="#F44336"/><path d="M19.5 9.5a1.5 1.5 0 0 1 0 3l-3-.5V10l3-.5z" fill="#FFC107"/></svg>
+        <div class="btn-store-label">
+          <small>Get it on</small>
+          <span>Google Play</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg width="28" height="20" viewBox="110 220 780 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M383.522,234.907L866.13,234.907L734.07,364.282L323.934,364.282L383.522,234.907Z" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+        <path d="M627.556,763.408L298.073,763.408L432.409,613.268L694.896,613.268L627.556,763.408Z" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+        <path d="M406.672,589.499L247.531,763.408L135.39,763.408L300.558,412.049L449.426,412.049L406.672,589.499Z" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+        <path d="M406.62,589.684L481.525,589.684L434.496,428.09L406.62,589.684Z" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+        <path d="M481.525,589.684L384.068,508.887L449.426,412.049C523.393,432.181 534.243,428.09 534.243,428.09C525.096,413.812 514.469,399.001 514.469,399.001L584.305,399.001C635.318,404.982 668.492,428.09 668.492,428.09C684.816,458.084 692.978,463.11 692.978,463.11C711.273,476.761 728.962,492.363 728.962,492.363C732.227,496.866 728.962,500 728.962,500C716.466,525.762 690.484,535.044 690.484,535.044C679.001,547.765 658.773,552.764 658.773,552.764C675.66,533.625 643.715,524.478 643.715,524.478C579.544,517.864 523.883,567.487 523.883,567.487C529.372,549.334 534.555,533.526 534.555,533.526C507.62,558.263 481.525,589.684 481.525,589.684ZM664.13,462.711C643.373,443.362 617.691,436.677 617.691,436.677L643.725,462.711L664.13,462.711Z" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+        <g transform="matrix(0.072502,-0.129428,0.503982,0.282319,452.855018,369.670406)">
+          <rect x="148.84" y="297.692" width="61.064" height="122.799" fill="#ffffff" stroke="#ffffff" stroke-width="2.37"/>
+        </g>
+      </svg>
+      ENYX
+    </div>
+    <ul class="footer-links">
+      <li><a href="https://jakubhorakdev.github.io/enyx-legal/privacy.html">Privacy Policy</a></li>
+      <li><a href="https://jakubhorakdev.github.io/enyx-legal/terms.html">Terms of Service</a></li>
+      <li><a href="mailto:support@enyx.store">Support</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Enyx. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>
