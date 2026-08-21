@@ -54,18 +54,16 @@ a `window.__ST` vystavené pre ručné `__gsap.ticker.tick()`.
 
 ## Nasadenie na enyx.store
 
-Toto repo obsahuje **zdrojáky aj publikovaný web** a nasadzuje sa samo: push na
-`main` spustí workflow `.github/workflows/deploy.yml`, ktorý urobí `next build`
-(statický export do `out/`) a výsledok publikuje na GitHub Pages. Nič sa
-nekopíruje ručne — commit a push je celý deploy.
+Repo obsahuje zdrojáky aj publikovaný web. GitHub Pages servíruje súbory
+z koreňa vetvy `main`, takže nasadenie je build plus commit:
 
-V *Settings → Pages* musí byť zdroj nastavený na **GitHub Actions**, nie na
-„Deploy from a branch".
+```bash
+npm run deploy
+```
 
-`public/CNAME` drží doménu a `public/.nojekyll` je poistka; oboje sa pri builde
-skopíruje do `out/`, takže sa deployom nestratí ani doména, ani adresár `_next/`.
+Tým sa spustí `next build` (statický export do `out/`) a `scripts/publish.mjs`,
+ktorý obsah `out/` skopíruje do koreňa repa. Potom stačí commitnúť a pushnúť.
 
-Privacy Policy a Terms sú stránky webu (`app/privacy`, `app/terms`) a export ich
-generuje aj ako `privacy.html` a `terms.html`, takže staré odkazy z appky,
-z RevenueCat paywallu a zo store metadát ďalej fungujú. Pri zmene URL treba
-prejsť všetky tieto miesta naraz.
+Nič sa pri tom nemôže stratiť: `privacy.html`, `terms.html`, `CNAME`
+aj `.nojekyll` vyrába samotný build — legal stránky sú `app/privacy`
+a `app/terms`, doména a `.nojekyll` sedia v `public/`.
